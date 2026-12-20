@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>אחות חכמה — אימון לבריאות ואיכות חיים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef6f7; --surface:#ffffff; --surface2:#e3f1f2; --ink:#0c2b3e; --muted:#4d6b7a;
+  --teal:#0e8a8a; --teal-dark:#0a5f73; --deep:#083b57; --accent:#ffb454; --line:#cfe3e6;
+  --ok:#12805c; --warn-bg:#fff4e0; --warn-ink:#7a4a00; --warn-line:#f0c36d;
+  --radius:18px; --shadow:0 10px 30px rgba(8,59,87,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#071c29; --surface:#0d2c3f; --surface2:#12384f; --ink:#eaf6f8; --muted:#a8c6d2;
+    --teal:#2ec4b6; --teal-dark:#7fe0d4; --deep:#eaf6f8; --line:#1d4a61;
+    --warn-bg:#3a2c10; --warn-ink:#ffd9a0; --warn-line:#8a6420; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Heebo",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 56px}
+
+/* Header */
+header{background:linear-gradient(135deg,var(--deep) 0%,#0a5f73 55%,var(--teal) 130%);color:#fff;
+  padding:34px 16px 26px;border-radius:0 0 28px 28px}
+@media (prefers-color-scheme: dark){header{background:linear-gradient(135deg,#0d2c3f,#0a4a5c 60%,#0e6e6e 130%)}}
+.header-in{max-width:980px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.35);padding:5px 14px;border-radius:999px;font-size:.85rem;font-weight:700}
+h1{margin:14px 0 4px;font-size:clamp(2rem,6vw,3.1rem);font-weight:900;line-height:1.1}
+.subtitle{margin:0;font-size:clamp(1rem,2.6vw,1.2rem);opacity:.92}
+.header-note{margin:16px 0 0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  border-radius:14px;padding:12px 16px;font-size:.95rem;max-width:720px}
+
+/* Tabs */
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px}
+.tabs-in{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tab-btn{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 6px;
+  font-weight:800;font-size:.95rem;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px}
+.tab-btn .ico{font-size:1.25rem;line-height:1}
+.tab-btn[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:var(--shadow)}
+@media (prefers-color-scheme: dark){.tab-btn[aria-selected="true"]{color:#04222b}}
+@media (max-width:560px){.tabs-in{gap:5px}.tab-btn{font-size:.76rem;padding:8px 1px;line-height:1.25}.tab-btn .ico{font-size:1.1rem}}
+
+/* Panels & cards */
+.panel{display:none}
+.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.panel.active{animation:none}html{scroll-behavior:auto}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:22px;margin:14px 0}
+.card h2{margin:0 0 4px;font-size:1.45rem;font-weight:900;color:var(--deep)}
+.card .lead{margin:0 0 18px;color:var(--muted)}
+.meeting-tag{display:inline-block;background:var(--surface2);color:var(--teal-dark);
+  font-weight:800;font-size:.8rem;padding:3px 12px;border-radius:999px;margin-bottom:10px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.field label{display:block;font-weight:800;margin-bottom:6px}
+.field .hint{font-weight:400;color:var(--muted);font-size:.88rem;display:block;margin-top:2px}
+.field input,.field textarea,.field select{width:100%;border:2px solid var(--line);border-radius:12px;
+  background:var(--bg);padding:11px 14px;min-height:48px}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:3px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.field{margin-bottom:14px}
+.pico-letter{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
+  border-radius:50%;background:var(--teal);color:#fff;font-weight:900;margin-inline-end:8px;vertical-align:middle}
+@media (prefers-color-scheme: dark){.pico-letter{color:#04222b}}
+
+.btn-primary{background:var(--teal);color:#fff;border:none;border-radius:14px;padding:13px 26px;
+  font-weight:900;font-size:1.05rem;box-shadow:var(--shadow)}
+@media (prefers-color-scheme: dark){.btn-primary{color:#04222b}}
+.btn-primary:active{transform:scale(.98)}
+.btn-ghost{background:var(--surface2);color:var(--teal-dark);border:2px solid var(--line);
+  border-radius:12px;padding:10px 20px;font-weight:800}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+
+.output{display:none;margin-top:20px;border-top:2px dashed var(--line);padding-top:18px}
+.output.show{display:block}
+.output h3{margin:18px 0 8px;font-size:1.05rem;color:var(--deep)}
+.output h3:first-child{margin-top:0}
+.result-box{background:var(--surface2);border:1px solid var(--line);border-radius:14px;
+  padding:16px;white-space:pre-wrap;word-break:break-word}
+.result-box.ltr{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:.92rem}
+.copy-row{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.copied{color:var(--ok);font-weight:800;opacity:0;transition:opacity .2s}
+.copied.on{opacity:1}
+
+.warn{background:var(--warn-bg);border:2px solid var(--warn-line);color:var(--warn-ink);
+  border-radius:14px;padding:14px 16px;font-weight:700;margin:16px 0}
+.warn strong{font-weight:900}
+.error{display:none;background:#fdecec;border:2px solid #e5a3a3;color:#7c1d1d;border-radius:12px;
+  padding:12px 16px;font-weight:700;margin-top:14px}
+@media (prefers-color-scheme: dark){.error{background:#3d1717;color:#ffb4b4;border-color:#7c3535}}
+.error.show{display:block}
+
+/* Checklist */
+.progress-wrap{margin:6px 0 18px}
+.progress-label{display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px}
+.progress{height:16px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--teal),#2ec4b6);
+  border-radius:999px;transition:width .35s ease}
+.check-item{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:2px solid var(--line);
+  border-radius:14px;padding:15px 16px;margin-bottom:10px;cursor:pointer;min-height:56px}
+.check-item input{width:26px;height:26px;flex:none;margin-top:2px;accent-color:var(--teal);cursor:pointer}
+.check-item .t{font-weight:800;display:block}
+.check-item .d{color:var(--muted);font-size:.92rem;display:block;margin-top:2px}
+.check-item.done{border-color:var(--teal);background:var(--surface2)}
+.check-item.done .t{text-decoration:line-through;text-decoration-thickness:2px}
+.verdict{display:none;text-align:center;font-weight:900;font-size:1.15rem;border-radius:14px;padding:16px;margin-top:16px}
+.verdict.show{display:block}
+.verdict.ok{background:var(--surface2);color:var(--ok);border:2px solid var(--teal)}
+.verdict.partial{background:var(--warn-bg);color:var(--warn-ink);border:2px solid var(--warn-line)}
+
+/* Timeline */
+.timeline{position:relative;margin:10px 0 0;padding-inline-start:8px}
+.timeline::before{content:"";position:absolute;top:8px;bottom:8px;inset-inline-start:31px;width:4px;
+  background:linear-gradient(var(--teal),var(--deep));border-radius:4px;opacity:.45}
+.t-item{position:relative;display:flex;gap:18px;padding:14px 0}
+.t-num{flex:none;width:50px;height:50px;border-radius:50%;background:var(--teal);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.25rem;
+  box-shadow:var(--shadow);z-index:1;border:4px solid var(--surface)}
+@media (prefers-color-scheme: dark){.t-num{color:#04222b}}
+.t-body{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 18px;flex:1}
+.t-body h3{margin:0 0 4px;font-size:1.1rem;color:var(--deep)}
+.t-body p{margin:0;color:var(--muted)}
+.t-body .takeaway{margin-top:8px;color:var(--ink);font-weight:700}
+.t-body .takeaway::before{content:"💡 המסר: ";font-weight:900;color:var(--teal-dark)}
+
+/* Skill / reusable tool */
+.section-title{margin:28px 0 6px;font-size:1.18rem;font-weight:900;color:var(--deep)}
+.section-sub{margin:0 0 14px;color:var(--muted)}
+.steps{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps h4{margin:0 0 6px;font-size:1.05rem;color:var(--deep)}
+.steps ol{margin:8px 0 0;padding-inline-start:22px}
+.steps li{margin-bottom:9px}
+.steps li:last-child{margin-bottom:0}
+.steps .note{margin:12px 0 0;color:var(--muted);font-size:.9rem}
+
+.t-body .coach{margin-top:8px;color:var(--ink);font-weight:700;background:var(--surface2);
+  border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.t-body .coach::before{content:"🌱 לאימון לבריאות: ";font-weight:900;color:var(--teal-dark)}
+
+/* Coaching tracking table */
+.track-head,.track-row{display:grid;grid-template-columns:132px 1.35fr 128px 1fr 1fr 44px;gap:8px;align-items:start}
+.track-head{font-weight:900;color:var(--deep);padding:0 4px 8px;font-size:.92rem}
+.track-row{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px}
+.track-cell label{display:none;font-weight:800;font-size:.85rem;margin-bottom:4px;color:var(--muted)}
+.track-cell input,.track-cell select{width:100%;border:2px solid var(--line);border-radius:10px;
+  background:var(--surface);padding:9px 10px;min-height:46px}
+.track-cell input:focus,.track-cell select:focus{outline:3px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.track-del{background:var(--surface2);border:2px solid var(--line);border-radius:10px;color:var(--teal-dark);
+  font-weight:900;min-height:46px;padding:0}
+@media (max-width:720px){
+  .track-head{display:none}
+  .track-row{grid-template-columns:1fr 1fr;padding:14px}
+  .track-cell label{display:block}
+  .track-cell.wide{grid-column:1/-1}
+  .track-del{grid-column:1/-1;min-height:44px}
+}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:26px 16px 8px}
+footer strong{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <span class="badge">🌱 אימון לבריאות · מחלות כרוניות · איכות חיים</span>
+    <h1>אחות חכמה — אימון לבריאות ואיכות חיים</h1>
+    <p class="subtitle">כלי AI לאחות המאמנת מטופלים עם מחלות כרוניות · פרויקט סיום, קורס בינה מלאכותית באחיות, אוניברסיטת תל אביב</p>
+    <p class="header-note">חמישה כלים מעשיים לאחות המאמנת: שאלת PICO על אימון לבריאות, בונה פרומפט לתוכנית אימון
+      ולשיחה מוטיבציונית, סקיל חוזר (Skill) בשם «עוזר אחות מאמנת לבריאות» עם טבלת מעקב אימון, צ'קליסט בטיחות ואתיקה,
+      ומסע שבעת המפגשים — הכול סביב מטרה קטנה אחת, מותאמת ליכולות המטופל. הכול עובד כאן בדפדפן — שום דבר לא נשלח ולא נשמר.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" aria-label="כלי האפליקציה">
+    <div class="tabs-in" role="tablist">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="pico"><span class="ico">🔬</span>שאלת PICO</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="prompt"><span class="ico">✍️</span>בונה פרומפט</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="skill"><span class="ico">🧩</span>בניית סקיל</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="safety"><span class="ico">🛡️</span>בטיחות ואתיקה</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="journey"><span class="ico">🗺️</span>מסע הקורס</button>
+    </div>
+  </nav>
+
+  <!-- ===== 1. PICO ===== -->
+  <section class="panel active" id="panel-pico" role="tabpanel">
+    <div class="card">
+      <span class="meeting-tag">מפגש 2 · EBP — רפואה מבוססת ראיות</span>
+      <h2>בונה שאלת PICO — אימון לבריאות</h2>
+      <p class="lead">האם אימון לבריאות באמת משפר איזון ואיכות חיים במחלות כרוניות? שאלה קלינית טובה היא חצי
+        מהדרך לתשובה מבוססת ראיות. מלאו את ארבעת המרכיבים — וקבלו שאלה מנוסחת, מונחי חיפוש למאגרים
+        ופרומפט מוכן לכלי AI לסיכום ספרות על אימון לבריאות.</p>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="pico-p"><span class="pico-letter">P</span>אוכלוסייה / בעיה
+            <span class="hint">אילו מטופלים כרוניים? למשל: מבוגרים עם סוכרת סוג 2 בקהילה</span></label>
+          <input id="pico-p" type="text" placeholder="למשל: מבוגרים עם סוכרת סוג 2">
+        </div>
+        <div class="field">
+          <label for="pico-i"><span class="pico-letter">I</span>התערבות
+            <span class="hint">איזה אימון? למשל: אימון לבריאות על ידי אחות, מטרה קטנה שבועית ושיחה מוטיבציונית</span></label>
+          <input id="pico-i" type="text" placeholder="למשל: אימון לבריאות על ידי אחות">
+        </div>
+        <div class="field">
+          <label for="pico-c"><span class="pico-letter">C</span>השוואה
+            <span class="hint">מול מה משווים? למשל: הדרכה רגילה במרפאה (אפשר להשאיר ריק)</span></label>
+          <input id="pico-c" type="text" placeholder="למשל: הדרכה רגילה">
+        </div>
+        <div class="field">
+          <label for="pico-o"><span class="pico-letter">O</span>תוצא
+            <span class="hint">מה מודדים באימון? למשל: איזון סוכר (HbA1c), התמדה ואיכות חיים</span></label>
+          <input id="pico-o" type="text" placeholder="למשל: איזון סוכר ואיכות חיים">
+        </div>
+      </div>
+      <div class="field">
+        <label for="pico-en">מילות מפתח באנגלית לחיפוש (אופציונלי)
+          <span class="hint">אם תכתבו כאן מונחים באנגלית, הם ייכנסו לשאילתת החיפוש במקום התרגום האוטומטי הבסיסי</span></label>
+        <input id="pico-en" type="text" dir="ltr" style="text-align:left" placeholder="e.g. type 2 diabetes, health coaching, quality of life">
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="pico-build">בנה שאלה 🔬</button>
+        <button class="btn-ghost" id="pico-example">מלא דוגמה: אימון בסוכרת</button>
+        <button class="btn-ghost" id="pico-clear">נקה</button>
+      </div>
+      <div class="error" id="pico-error" role="alert"></div>
+
+      <div class="output" id="pico-output">
+        <h3>❓ השאלה הקלינית</h3>
+        <div class="result-box" id="pico-question"></div>
+
+        <h3>🔎 מונחי חיפוש למאגרים (PubMed / CINAHL)</h3>
+        <div class="result-box ltr" id="pico-search"></div>
+        <div class="copy-row">
+          <button class="btn-ghost" data-copy="pico-search">העתק מונחי חיפוש</button>
+          <span class="copied" aria-live="polite">הועתק ✓</span>
+        </div>
+
+        <h3>🤖 פרומפט מוכן לכלי AI לסיכום ספרות</h3>
+        <div class="result-box" id="pico-prompt"></div>
+        <div class="copy-row">
+          <button class="btn-ghost" data-copy="pico-prompt">העתק פרומפט</button>
+          <span class="copied" aria-live="polite">הועתק ✓</span>
+        </div>
+
+        <div class="warn">⚠️ <strong>אמתו כל מקור:</strong> כלי AI עלולים להמציא מאמרים, מחברים ומספרים.
+          לפני שמסתמכים על סיכום — פותחים את המאמר המקורי ובודקים שהוא קיים ושהממצאים אכן כתובים בו.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. Prompt builder ===== -->
+  <section class="panel" id="panel-prompt" role="tabpanel">
+    <div class="card">
+      <span class="meeting-tag">מפגש 3 · מעבר לפרומפט: בונים כלים ותהליכים חכמים</span>
+      <h2>בונה פרומפט קליני — אימון לבריאות</h2>
+      <p class="lead">פרומפט טוב = תפקיד + הקשר + מטרה + אילוצים + פורמט פלט. בחרו משימת אימון —
+        תוכנית שבועית, שיחה מוטיבציונית, יעד SMART קטן, קושי בהתמדה או הדרכת מטופל כרוני —
+        מלאו את השדות, וקבלו פרומפט מובנה מוכן להדבקה בכל כלי AI.</p>
+
+      <div class="warn">🔒 <strong>בלי פרטים מזהים של מטופלים — אף פעם.</strong>
+        לא שם, לא תעודת זהות, לא מספר תיק, לא תאריך לידה מדויק ולא צירוף פרטים שמאפשר זיהוי.
+        מתארים מקרה באופן כללי ומצטבר בלבד.</div>
+
+      <div class="field">
+        <label for="pr-task">סוג המשימה</label>
+        <select id="pr-task">
+          <option value="weekly">תוכנית אימון שבועית</option>
+          <option value="motivational">שיחה מוטיבציונית</option>
+          <option value="smart">יעד SMART קטן</option>
+          <option value="adherence">התמודדות עם קושי בהתמדה</option>
+          <option value="education">הדרכת מטופל כרוני</option>
+        </select>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="pr-role">תפקיד<span class="hint">מי ה־AI אמור להיות?</span></label>
+          <input id="pr-role" type="text">
+        </div>
+        <div class="field">
+          <label for="pr-goal">מטרה<span class="hint">מה התוצר הסופי שאתם צריכים?</span></label>
+          <input id="pr-goal" type="text">
+        </div>
+      </div>
+      <div class="field">
+        <label for="pr-context">הקשר<span class="hint">רקע כללי בלבד — בלי פרטי מטופלים מזהים</span></label>
+        <textarea id="pr-context"></textarea>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="pr-constraints">אילוצים<span class="hint">אורך, שפה, מה אסור, למי מיועד</span></label>
+          <textarea id="pr-constraints"></textarea>
+        </div>
+        <div class="field">
+          <label for="pr-format">פורמט פלט<span class="hint">טבלה? רשימת נקודות? כותרות?</span></label>
+          <textarea id="pr-format"></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="pr-build">בנה פרומפט ✍️</button>
+        <button class="btn-ghost" id="pr-clear">נקה שדות</button>
+      </div>
+      <div class="error" id="pr-error" role="alert"></div>
+
+      <div class="output" id="pr-output">
+        <h3>📋 הפרומפט המוכן</h3>
+        <div class="result-box" id="pr-result"></div>
+        <div class="copy-row">
+          <button class="btn-ghost" data-copy="pr-result">העתק פרומפט</button>
+          <span class="copied" aria-live="polite">הועתק ✓</span>
+        </div>
+        <div class="warn">👩‍⚕️ <strong>האחות בודקת, ה־AI מנסח:</strong> כל תוצר קליני עובר קריאה ובקרה של אחות
+          לפני שימוש — האחריות המקצועית תמיד שלנו.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. Skill / reusable tool ===== -->
+  <section class="panel" id="panel-skill" role="tabpanel">
+    <div class="card">
+      <span class="meeting-tag">מפגש 3 · מעבר לפרומפט: בונים כלים ותהליכים חכמים</span>
+      <h2>בניית סקיל / כלי חוזר</h2>
+      <p class="lead">צעד אחד קדימה מבונה הפרומפט: במקום לנסח פרומפט מחדש בכל פעם, בונים סקיל (Skill) —
+        כלי חוזר קבוע עם הוראות שנשמרות מראש — כך כל שימוש מתחיל מאותה רמת איכות. הסקיל שלנו:
+        <strong>«עוזר אחות מאמנת לבריאות»</strong>, לאימון לבריאות ואיכות חיים במטופלים עם מחלות כרוניות.</p>
+
+      <div class="warn">📌 <strong>עדכון מהקורס:</strong> כבר אין Gems — לפני כחודש זה עבר לסקילים (Skills).
+        לכן הכלי החוזר נבנה כאן כסקיל: אותן הוראות קבועות, אותה מטרה קטנה אחת, רק בשם ובמסגרת החדשים.</div>
+
+      <h3 class="section-title">1 · ההוראות הקבועות של הכלי</h3>
+      <p class="section-sub">העתיקו את ההוראות בדיוק כפי שהן, והדביקו אותן פעם אחת בהגדרות הסקיל (Skill).</p>
+      <div class="result-box" id="skill-instructions">שם הכלי: עוזר אחות מאמנת לבריאות
+
+אתה עוזר של אחות מאמנת לבריאות ואיכות חיים, התומכת במטופלים עם מחלות כרוניות. תפקידך לעזור לאחות לבנות עם המטופל צעד קטן, בטוח ובר־השגה לשבוע הקרוב, ולחזק את המוטיבציה שלו לשינוי.
+
+כללי עבודה קבועים:
+1. כתוב בעברית פשוטה, חמה ומעודדת, במשפטים קצרים וברורים.
+2. הצע תמיד מטרה קטנה אחת בלבד בכל פעם — צעד קטן וברור לשבוע הקרוב, בנוסח SMART: ספציפית, מדידה, בת־השגה, רלוונטית למטופל ותחומה בזמן.
+3. אף פעם אל תבקש פרטים מזהים של מטופל: לא שם, לא תעודת זהות, לא מספר תיק ולא תאריך לידה מדויק. אם האחות הזינה פרט מזהה, הזכר לה בעדינות להסיר אותו והמשך בלי להשתמש בו.
+4. אל תאבחן, אל תשנה טיפול תרופתי ואל תמליץ על מינונים. בכל שאלה רפואית, הפנה את האחות לשיקול הדעת הקליני שלה ולרופא המטפל.
+5. התאם כל הצעה ליכולות המטופל: גיל, מצב גופני, עייפות, זמן פנוי ומה שהוא אוהב לעשות.
+6. שאל שאלה פתוחה אחת בסגנון שיחה מוטיבציונית, שמחזקת את הרצון הפנימי של המטופל, בלי לשפוט ובלי להטיף.
+7. אם חסר מידע חשוב, שאל שאלה אחת קצרה לפני שאתה מציע מטרה.
+
+מבנה תשובה קבוע בכל פעם:
+1. פתיחה מעודדת — משפט אחד חם שמכיר במאמץ של המטופל.
+2. מטרה קטנה אחת לשבוע (SMART) — מה עושים, כמה, מתי, ואיך יודעים שהצלחנו.
+3. רעיון אחד לקושי צפוי — מה עושים ביום קשה, כולל גרסת מינימום שעדיין נחשבת הצלחה.
+4. שאלה פתוחה אחת לשיחה עם המטופל.
+5. בקרת איכות — סיים תמיד בשלוש השאלות הבאות לאחות:
+   • האם התוכנית מתאימה ליכולות המטופל?
+   • האם היא בטוחה מבחינה קלינית?
+   • האם המטרה קטנה וברורה מספיק לשבוע אחד?</div>
+      <div class="copy-row">
+        <button class="btn-ghost" data-copy="skill-instructions">העתק את ההוראות הקבועות</button>
+        <span class="copied" aria-live="polite">הועתק ✓</span>
+      </div>
+
+      <h3 class="section-title">2 · איך בונים את הסקיל, צעד אחר צעד</h3>
+      <p class="section-sub">העיקרון פשוט: נותנים לסקיל שם, מדביקים את ההוראות הקבועות, שומרים — ואז בודקים ומחדדים לפני שימוש אמיתי.</p>
+      <div class="grid2">
+        <div class="steps">
+          <h4>🧩 יצירת סקיל חדש</h4>
+          <ol>
+            <li>נכנסים לכלי ה־AI שבו עובדים בקורס, ומחפשים באזור הכלים או ההגדרות אפשרות ליצירת סקיל חדש (Skill).</li>
+            <li>נותנים לסקיל שם: <strong>עוזר אחות מאמנת לבריאות</strong>, ותיאור קצר: כלי חוזר לאימון לבריאות ואיכות חיים במחלות כרוניות.</li>
+            <li>בשדה ההוראות הקבועות של הסקיל מדביקים את ההוראות שהעתקתם כאן, בדיוק כפי שהן.</li>
+            <li>אם הסקיל מאפשר לצרף דוגמאות או קבצי עזר, אפשר לצרף דוגמה כללית אחת — בלי שום פרט מזהה של מטופל.</li>
+            <li>שומרים את הסקיל, ובודקים שהוא מופיע ברשימת הכלים שלכם וזמין לשימוש חוזר בכל פעם.</li>
+          </ol>
+          <p class="note">שם האפשרות, מיקומה ושמות הכפתורים עשויים להשתנות בין כלים, גרסאות ושפות ממשק — מחפשים את האפשרות שיוצרת סקיל עם הוראות קבועות.</p>
+        </div>
+        <div class="steps">
+          <h4>✅ בדיקה ושיפור לפני שימוש אמיתי</h4>
+          <ol>
+            <li>מפעילים את הסקיל עם דוגמה כללית — כמו הדוגמה האינטראקטיבית שבהמשך — בלי שם ובלי פרט מזהה.</li>
+            <li>בודקים שהפלט יוצא במבנה הקבוע: פתיחה מעודדת, מטרה קטנה אחת (SMART), רעיון לקושי צפוי, שאלה פתוחה ובקרת איכות.</li>
+            <li>אם הפלט ארוך מדי, כללי מדי או מציע כמה מטרות בבת אחת — מחדדים את ההוראות הקבועות (למשל מדגישים «מטרה אחת בלבד») ושומרים שוב.</li>
+            <li>חוזרים על הבדיקה עם שניים־שלושה תרחישים שונים — סוכרת, אי־ספיקת לב, קושי בהתמדה — עד שהפלט עקבי בכל שימוש.</li>
+            <li>משתפים את הסקיל עם הצוות רק לפי מדיניות הארגון, ולא מכניסים אליו פרטי מטופלים.</li>
+          </ol>
+          <p class="note">הסקיל מציע — האחות בודקת, מתאימה ליכולות המטופל ומחליטה. האחריות הקלינית תמיד שלנו.</p>
+        </div>
+      </div>
+
+      <h3 class="section-title">3 · נסו כאן: דוגמת שימוש אינטראקטיבית</h3>
+      <p class="section-sub">כך נראה שימוש בסקיל: האחות מזינה תיאור כללי של מטופל, והסקיל מחזיר פלט במבנה הקבוע.
+        מלאו את השדות וקבלו פלט לדוגמה.</p>
+
+      <div class="warn">🔒 <strong>בלי פרטים מזהים של מטופלים — אף פעם.</strong>
+        לא שם, לא תעודת זהות, לא מספר תיק ולא תאריך לידה מדויק. רק גיל בקירוב, מצב כרוני ותיאור כללי.</div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="skill-profile">גיל ומחלה כרונית
+            <span class="hint">למשל: בת 68 עם סוכרת סוג 2 ויתר לחץ דם</span></label>
+          <input id="skill-profile" type="text" placeholder="למשל: בן 72 עם אי־ספיקת לב">
+        </div>
+        <div class="field">
+          <label for="skill-goal">מטרת המטופל
+            <span class="hint">מה חשוב למטופל עצמו? למשל: יותר אנרגיה ביום־יום</span></label>
+          <input id="skill-goal" type="text" placeholder="למשל: לישון טוב יותר בלילה">
+        </div>
+        <div class="field">
+          <label for="skill-difficulty">קושי עיקרי
+            <span class="hint">מה מקשה על ההתמדה? למשל: עייפה בערב, שוכחת תרופות</span></label>
+          <input id="skill-difficulty" type="text" placeholder="למשל: מתקשה להתמיד בהליכות">
+        </div>
+        <div class="field">
+          <label for="skill-likes">מה המטופל אוהב
+            <span class="hint">תחביב או דבר שנותן כוח — נחבר אליו את המטרה</span></label>
+          <input id="skill-likes" type="text" placeholder="למשל: לבשל לנכדים">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="skill-build">הפעל את הסקיל 🧩</button>
+        <button class="btn-ghost" id="skill-example">מלא דוגמה</button>
+        <button class="btn-ghost" id="skill-clear">נקה</button>
+      </div>
+      <div class="error" id="skill-error" role="alert"></div>
+
+      <div class="output" id="skill-output">
+        <h3>🌱 הפלט של הסקיל — במבנה הקבוע</h3>
+        <div class="result-box" id="skill-result"></div>
+        <div class="copy-row">
+          <button class="btn-ghost" data-copy="skill-result">העתק פלט</button>
+          <span class="copied" aria-live="polite">הועתק ✓</span>
+        </div>
+        <div class="warn">👩‍⚕️ <strong>בקרת איכות לפני שימוש:</strong> האם התוכנית מתאימה ליכולות המטופל?
+          האם היא בטוחה מבחינה קלינית? האם המטרה קטנה וברורה מספיק לשבוע אחד?
+          הכלי מציע — האחות בודקת, מתאימה ומחליטה.</div>
+      </div>
+
+      <h3 class="section-title">4 · טבלת מעקב אימון קלינית</h3>
+      <p class="section-sub">מעקב שבועי פשוט אחרי המטרה הקטנה: תאריך, מטרה, ביצוע, קושי וצעד הבא.
+        המילוי כאן בדפדפן בלבד — שום דבר לא נשמר. בסוף מעתיקים את הטבלה כטקסט לתיק או למסמך,
+        בלי פרטים מזהים של מטופל.</p>
+      <div class="track-head" aria-hidden="true">
+        <span>תאריך</span><span>מטרה קטנה</span><span>ביצוע</span><span>קושי שעלה</span><span>צעד הבא</span><span></span>
+      </div>
+      <div id="track-rows"></div>
+      <div class="actions">
+        <button class="btn-primary" id="track-add">הוסף שורה ＋</button>
+        <button class="btn-ghost" id="track-example">מלא דוגמה</button>
+        <button class="btn-ghost" id="track-clear">נקה טבלה</button>
+      </div>
+      <div class="copy-row">
+        <button class="btn-ghost" id="track-copy">העתק טבלה כטקסט</button>
+        <span class="copied" id="track-copied" aria-live="polite">הועתק ✓</span>
+      </div>
+      <div class="warn">👩‍⚕️ <strong>בקרת איכות במעקב:</strong> האם המטרה עדיין מתאימה ליכולות המטופל?
+        האם היא בטוחה מבחינה קלינית? אם עולה סימן אזהרה — עוצרים ומפנים לצוות המטפל, לא ממשיכים לבד.</div>
+    </div>
+  </section>
+
+  <!-- ===== 4. Safety checklist ===== -->
+  <section class="panel" id="panel-safety" role="tabpanel">
+    <div class="card">
+      <span class="meeting-tag">מפגשים 1 ו־6 · אתיקה, בטיחות מידע, סוכנים והרשאות</span>
+      <h2>צ'קליסט בטיחות ואתיקה</h2>
+      <p class="lead">לפני שמדביקים משהו לכלי AI, מפעילים סוכן או נותנים למטופל כרוני תוכנית אימון — עוצרים רגע
+        ועוברים על הרשימה: בטיחות AI, אתיקה, ובטיחות האימון עצמו. סמנו כל סעיף שבדקתם באמת.</p>
+
+      <div class="progress-wrap">
+        <div class="progress-label"><span>התקדמות הבדיקה</span><span id="check-count">0 מתוך 11</span></div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" id="check-progress">
+          <div class="progress-bar" id="check-bar"></div>
+        </div>
+      </div>
+
+      <div id="check-list"></div>
+
+      <div class="verdict" id="check-verdict" aria-live="polite"></div>
+      <div class="actions" style="margin-top:16px">
+        <button class="btn-ghost" id="check-reset">איפוס הרשימה</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. Course journey ===== -->
+  <section class="panel" id="panel-journey" role="tabpanel">
+    <div class="card">
+      <span class="meeting-tag">הקורס כולו · 7 מפגשים</span>
+      <h2>מסע הקורס</h2>
+      <p class="lead">מ"מה זה בכלל AI" ועד אתר חי עם סוכנים ומדיה — שבעה מפגשים, וכל אחד מהם תורם משהו
+        לאימון לבריאות ואיכות חיים במטופלים עם מחלות כרוניות.</p>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>אחות חכמה — אימון לבריאות ואיכות חיים</strong> · נבנה כפרויקט סיום לקורס "בינה מלאכותית באחיות: הלכה למעשה", אוניברסיטת תל אביב<br>
+    מטרה קטנה אחת, מותאמת ליכולות המטופל — הכלים מסייעים בניסוח ובחשיבה, וההחלטה הקלינית והאחריות המקצועית תמיד של האחות.
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- Tabs ---------- */
+var tabBtns = document.querySelectorAll(".tab-btn");
+tabBtns.forEach(function(btn){
+  btn.addEventListener("click", function(){
+    tabBtns.forEach(function(b){ b.setAttribute("aria-selected","false"); });
+    btn.setAttribute("aria-selected","true");
+    document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("active"); });
+    $("panel-" + btn.getAttribute("data-tab")).classList.add("active");
+    window.scrollTo(0, 0);
+  });
+});
+
+/* ---------- Copy helper ---------- */
+function copyText(text, feedbackEl){
+  function done(){
+    if(feedbackEl){ feedbackEl.classList.add("on");
+      setTimeout(function(){ feedbackEl.classList.remove("on"); }, 2200); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta); done();
+  }
+}
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var target = $(btn.getAttribute("data-copy"));
+    var fb = btn.parentElement.querySelector(".copied");
+    copyText(target.textContent, fb);
+  });
+});
+
+/* ---------- 1. PICO ---------- */
+/* Small Hebrew->English nursing glossary for search terms */
+var GLOSSARY = [
+  ["אימון לבריאות","health coaching"],["אימון","health coaching"],
+  ["שיחה מוטיבציונית","motivational interviewing"],["מטרה קטנה","goal setting"],
+  ["יעד","goal setting"],["התמדה","treatment adherence"],["איזון סוכר","glycemic control"],
+  ["סוכרת סוג 2","diabetes mellitus type 2"],["מחלות כרוניות","chronic disease"],
+  ["מחלה כרונית","chronic disease"],["ניהול עצמי","self-management"],
+  ["פעילות גופנית","exercise"],["הליכה","walking"],["הדרכה רגילה","patient education"],
+  ["אי־ספיקת לב","heart failure"],["אי ספיקת לב","heart failure"],["סוכרת","diabetes mellitus"],
+  ["לחץ דם","hypertension"],["יתר לחץ דם","hypertension"],["פצעי לחץ","pressure ulcer"],
+  ["נפילות","accidental falls"],["נפילה","accidental falls"],["כאב","pain"],["חום","fever"],
+  ["זיהום","infection"],["אשפוז חוזר","patient readmission"],["אשפוזים חוזרים","patient readmission"],
+  ["הדרכת מטופל","patient education"],["הדרכה","patient education"],["ניטור מרחוק","telemonitoring"],
+  ["טיפול נמרץ","intensive care"],["ילדים","pediatric"],["קשישים","aged"],["מבוגרים","aged"],
+  ["הנקה","breast feeding"],["לידה","childbirth"],["ניתוח","surgery"],["אחרי ניתוח","postoperative"],
+  ["תרופות","medication"],["טעויות תרופות","medication errors"],["שביעות רצון","patient satisfaction"],
+  ["איכות חיים","quality of life"],["חרדה","anxiety"],["דיכאון","depression"],["שינה","sleep"],
+  ["תזונה","nutrition"],["עישון","smoking cessation"],["חיסון","vaccination"],["קורונה","COVID-19"],
+  ["שבץ","stroke"],["סרטן","neoplasms"],["דיאליזה","renal dialysis"],["אסתמה","asthma"],
+  ["חולי","patients"],["מטופלים","patients"],["אחיות","nurses"],["אחות","nursing"]
+];
+function toEnglishTerms(hebrewText){
+  var found = [], text = hebrewText || "";
+  GLOSSARY.forEach(function(pair){
+    if(text.indexOf(pair[0]) !== -1 && found.indexOf(pair[1]) === -1) found.push(pair[1]);
+  });
+  return found;
+}
+function showError(id, msg){
+  var el = $(id);
+  if(msg){ el.textContent = msg; el.classList.add("show"); }
+  else { el.classList.remove("show"); }
+}
+$("pico-example").addEventListener("click", function(){
+  $("pico-p").value = "מבוגרים עם סוכרת סוג 2 בקהילה";
+  $("pico-i").value = "אימון לבריאות על ידי אחות — מטרה קטנה שבועית, שיחה מוטיבציונית ומעקב";
+  $("pico-c").value = "הדרכה רגילה במרפאה";
+  $("pico-o").value = "איזון סוכר ואיכות חיים";
+  $("pico-en").value = "";
+  showError("pico-error", "");
+});
+$("pico-clear").addEventListener("click", function(){
+  ["pico-p","pico-i","pico-c","pico-o","pico-en"].forEach(function(id){ $(id).value = ""; });
+  $("pico-output").classList.remove("show");
+  showError("pico-error", "");
+});
+$("pico-build").addEventListener("click", function(){
+  var P = $("pico-p").value.trim(), I = $("pico-i").value.trim(),
+      C = $("pico-c").value.trim(), O = $("pico-o").value.trim(),
+      EN = $("pico-en").value.trim();
+  if(!P || !I || !O){
+    showError("pico-error", "חסרים שדות: צריך למלא לפחות אוכלוסייה (P), התערבות (I) ותוצא (O). ההשוואה (C) אופציונלית.");
+    $("pico-output").classList.remove("show");
+    return;
+  }
+  showError("pico-error", "");
+
+  var question = "בקרב " + P + ", האם " + I +
+    (C ? ", בהשוואה ל" + C + "," : "") +
+    " משפיע על " + O + "?";
+  $("pico-question").textContent = question;
+
+  var terms;
+  if(EN){
+    terms = EN.split(",").map(function(s){ return s.trim(); }).filter(Boolean);
+  } else {
+    terms = toEnglishTerms(P + " " + I + " " + C + " " + O);
+  }
+  var search;
+  if(terms.length){
+    search = terms.map(function(t){ return '("' + t + '"[MeSH Terms] OR "' + t + '"[Title/Abstract])'; }).join("\nAND ");
+  } else {
+    search = '("' + P + '") AND ("' + I + '") AND ("' + O + '")\n' +
+      "// Tip: replace with English MeSH terms, e.g. \"heart failure\"[MeSH Terms]";
+  }
+  $("pico-search").textContent = search;
+
+  var prompt =
+    "אתה עוזר מחקר קליני לאחיות. סכם עבורי את הספרות העדכנית (5 השנים האחרונות) לשאלה הבאה:\n\n" +
+    question + "\n\n" +
+    "מרכיבי PICO:\n" +
+    "• אוכלוסייה (P): " + P + "\n" +
+    "• התערבות (I): " + I + "\n" +
+    (C ? "• השוואה (C): " + C + "\n" : "") +
+    "• תוצא (O): " + O + "\n\n" +
+    "בקשות לפלט:\n" +
+    "1. טבלת סיכום: מחבר ושנה, סוג מחקר, גודל מדגם, ממצא מרכזי, מגבלות.\n" +
+    "2. מסקנה מעשית אחת למחלקה / למרפאה, בשפה פשוטה.\n" +
+    "3. ציין במפורש אם אינך בטוח במקור מסוים — אל תמציא מאמרים, מחברים או מספרים.\n" +
+    "4. לכל מקור ציין DOI או קישור כדי שאוכל לאמת אותו בעצמי במאגר המקורי.";
+  $("pico-prompt").textContent = prompt;
+
+  $("pico-output").classList.add("show");
+  $("pico-output").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* ---------- 2. Prompt builder ---------- */
+var PRESETS = {
+  weekly: {
+    label: "תוכנית אימון שבועית",
+    role: "עוזר של אחות מאמנת לבריאות ואיכות חיים במטופלים עם מחלות כרוניות",
+    goal: "לבנות תוכנית אימון שבועית אחת, עם מטרה קטנה אחת בלבד, למטופלת בת 68 עם סוכרת סוג 2 ויתר לחץ דם שרוצה יותר אנרגיה ביום־יום",
+    context: "מטופלת בקהילה, עייפה בערב, מתקשה להתמיד בהליכות, אוהבת לבשל לנכדים. תיאור כללי בלבד, בלי פרטים מזהים",
+    constraints: "עברית פשוטה וחמה, מטרה קטנה אחת לשבוע, מותאמת ליכולות ולעייפות בערב. בלי אבחון ובלי שינוי טיפול תרופתי. סיים בבקרת איכות: האם התוכנית מתאימה ליכולות המטופל? האם היא בטוחה מבחינה קלינית?",
+    format: "טבלה קלינית: יום, מטרה קטנה, איך מבצעים, גרסת מינימום ליום קשה — ובסוף שאלה פתוחה אחת לשיחה"
+  },
+  motivational: {
+    label: "שיחה מוטיבציונית",
+    role: "עוזר של אחות מאמנת לבריאות, מומחה לשיחה מוטיבציונית בלי שיפוט ובלי הטפה",
+    goal: "להכין שאלות פתוחות לשיחה עם מטופל עם יתר לחץ דם שיודע שצריך להפחית מלח ולהתנועע יותר, אבל אומר שאין לו כוח לשינוי",
+    context: "מטופל כרוני בקהילה, לחץ דם לא מאוזן, עובד שעות ארוכות. המטרה שלו עצמו: להרגיש פחות עייף ולהיות פעיל עם הילדים. בלי פרטים מזהים",
+    constraints: "שאלות פתוחות בלבד, שיקוף והכרה במאמץ, בלי להטיף ובלי להפחיד. הצע מטרה קטנה אחת בלבד אם המטופל מוכן. בלי שינוי תרופות",
+    format: "פתיחה חמה במשפט אחד, 4 שאלות פתוחות בסדר שיחה, משפט שיקוף אחד, וסיום שמחזק את הבחירה של המטופל"
+  },
+  smart: {
+    label: "יעד SMART קטן",
+    role: "עוזר של אחות מאמנת לבריאות שמתרגם רצון כללי ליעד SMART קטן ובטוח",
+    goal: "להפוך את הרצון 'להיות יותר פעיל' של מטופל עם אי־ספיקת לב ליעד SMART אחד לשבוע הקרוב",
+    context: "מטופל מבוגר עם אי־ספיקת לב יציבה, מתעייף מהר, אוהב לצאת לגינה בבוקר. בלי פרטים מזהים, ובלי להניח הנחות רפואיות שלא נאמרו",
+    constraints: "יעד אחד בלבד: ספציפי, מדיד, בר־השגה, רלוונטי למטופל ותחום לשבוע. התאם ליכולות, הוסף גרסת מינימום, וציין סימני אזהרה שבהם עוצרים ופונים לצוות המטפל. בלי שינוי תרופתי",
+    format: "היעד במשפט אחד, פירוק SMART בשורות קצרות, גרסת מינימום ליום קשה, ואיך מסמנים הצלחה"
+  },
+  adherence: {
+    label: "התמודדות עם קושי בהתמדה",
+    role: "עוזר של אחות מאמנת לבריאות שמתמודד עם קשיי התמדה בחמלה ובצעדים קטנים",
+    goal: "לעזור למטופלת עם סוכרת סוג 2 ששוכחת מדידות ותרופות בערב ומתייאשת מהמעקב, לחזור לרצף בלי רגשות אשם",
+    context: "מטופלת כרונית, עייפה בערב, שוכחת את שגרת הערב כמה פעמים בשבוע. אוהבת סדר קבוע בבוקר. תיאור כללי בלבד, בלי פרטים מזהים",
+    constraints: "בלי שיפוט ובלי אשמה. צעד קטן אחד שמחובר להרגל קיים, תזכורת פשוטה, ותוכנית ליום שנשכח. אף פעם לא להכפיל מינון ולא לשנות טיפול תרופתי — בספק מפנים לצוות המטפל",
+    format: "הכרה בקושי במשפט אחד, צעד קטן אחד לשבוע, רעיון תזכורת, מה עושים ביום שנשכח, ושאלה פתוחה מעודדת"
+  },
+  education: {
+    label: "הדרכת מטופל כרוני",
+    role: "אחות מאמנת לבריאות שמסבירה ניהול עצמי של מחלה כרונית בשפה פשוטה וחמה",
+    goal: "דף הדרכה קצר למטופל עם יתר לחץ דם וסוכרת סוג 2: איך מטרה קטנה אחת בשבוע עוזרת לאיזון ולאיכות החיים",
+    context: "מטופל מבוגר בקהילה, עברית פשוטה, בלי רקע רפואי. הנושא ייכתב כאן באופן כללי, בלי פרטים מזהים",
+    constraints: "שפה פשוטה בלי מונחים מקצועיים, משפטים קצרים, עד עמוד אחד. בלי הוראות תרופתיות ובלי מינונים. הוסף מתי לפנות לצוות המטפל בסימני אזהרה",
+    format: "כותרת חמה, 5 נקודות עיקריות, דוגמה למטרה קטנה אחת, וקטע 'מתי להתקשר אלינו' בסוף"
+  }
+};
+function applyPreset(key){
+  var p = PRESETS[key]; if(!p) return;
+  $("pr-role").value = p.role;
+  $("pr-goal").value = p.goal;
+  $("pr-context").value = p.context;
+  $("pr-constraints").value = p.constraints;
+  $("pr-format").value = p.format;
+}
+$("pr-task").addEventListener("change", function(){ applyPreset(this.value); });
+applyPreset("weekly");
+
+$("pr-clear").addEventListener("click", function(){
+  ["pr-role","pr-goal","pr-context","pr-constraints","pr-format"].forEach(function(id){ $(id).value = ""; });
+  $("pr-output").classList.remove("show");
+  showError("pr-error", "");
+});
+$("pr-build").addEventListener("click", function(){
+  var task = PRESETS[$("pr-task").value].label;
+  var role = $("pr-role").value.trim(), goal = $("pr-goal").value.trim(),
+      ctx = $("pr-context").value.trim(), cons = $("pr-constraints").value.trim(),
+      fmt = $("pr-format").value.trim();
+  if(!role || !goal){
+    showError("pr-error", "צריך למלא לפחות תפקיד ומטרה — בלעדיהם הפרומפט יהיה כללי מדי.");
+    $("pr-output").classList.remove("show");
+    return;
+  }
+  showError("pr-error", "");
+  var lines = [];
+  lines.push("משימה: " + task);
+  lines.push("");
+  lines.push("תפקיד: אתה " + role + ".");
+  lines.push("מטרה: " + goal + ".");
+  if(ctx) lines.push("הקשר: " + ctx + ".");
+  if(cons) lines.push("אילוצים: " + cons + ".");
+  if(fmt) lines.push("פורמט פלט: " + fmt + ".");
+  lines.push("");
+  lines.push("כללי בטיחות: אל תבקש ואל תשתמש בפרטים מזהים של מטופלים. אם חסר מידע — שאל אותי לפני שאתה מנחש. בסוף, ציין נקודה אחת שכדאי שאבדוק בעצמי לפני שימוש בתוצר.");
+  $("pr-result").textContent = lines.join("\n");
+  $("pr-output").classList.add("show");
+  $("pr-output").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* ---------- 3. Skill / reusable tool demo ---------- */
+function skillPickGoal(allText, goal, likes){
+  function has(words){ return words.some(function(w){ return allText.indexOf(w) !== -1; }); }
+  var likePart = likes ? " נחבר את זה למה שאוהבים — " + likes + " — כדי שהצעד ירגיש טבעי ולא כמו משימה." : "";
+  if(has(["תרופ","לשכוח","שוכח","שוכחת","שכחה"])){
+    return "בכל בוקר, מיד אחרי ארוחת הבוקר, לקחת את התרופות מקופסת תרופות שבועית שמונחת במקום קבוע ובולט, ולסמן ✓ על לוח קטן ליד הקופסה. כך, שבעה ימים ברצף." + likePart;
+  }
+  if(has(["שינה","לישון","נדודי","מתעורר","מתעוררת"])){
+    return "בכל ערב השבוע, חצי שעה לפני השינה, לכבות מסכים ולהכין את החדר לשינה: אור חלש, טלפון מחוץ למיטה. לסמן כל בוקר איך הייתה השינה, מ־1 עד 5." + likePart;
+  }
+  if(has(["עישון","סיגרי","לעשן"])){
+    return "בכל בוקר השבוע, לדחות את הסיגריה הראשונה ב־30 דקות מהרגיל, ולשתות במקומה כוס מים. לרשום את השעה בכל יום — המטרה היא רק הדחייה הקטנה הזו." + likePart;
+  }
+  if(has(["אוכל","תזונה","מתוק","מלח","ירק","בישול","לבשל","אכילה","משקל","דיאטה"])){
+    return "בארוחת הצהריים, חמש פעמים השבוע, להוסיף לצלחת ירק אחד נוסף — טרי או מבושל — לפני שממלאים את שאר הצלחת. רק הוספה קטנה, בלי לוותר על שום דבר." + likePart;
+  }
+  if(has(["מדידה","לחץ דם","מעקב","סוכר בדם","למדוד","מוניטור"])){
+    return "בשלושה בקרים השבוע, באותה שעה, למדוד ולרשום את הערך במחברת קבועה ליד המכשיר. בלי לשנות שום טיפול לפי המספר — רק לאסוף תמונה מסודרת לשיחה הבאה." + likePart;
+  }
+  if(has(["כאב","גב","ברך","מפרק"])){
+    return "פעמיים השבוע, מתיחות עדינות של 5 דקות בישיבה על כיסא יציב, בקצב נוח וללא כאב חד. אם הכאב מתגבר או מופיע כאב חדש — עוצרים ומדברים עם הצוות המטפל." + likePart;
+  }
+  /* Default: gentle walking — fits most chronic-care coaching goals */
+  return "הליכה של 10 דקות, שלוש פעמים השבוע, מיד אחרי ארוחת הצהריים, בקצב נוח שמאפשר לדבר תוך כדי. מסמנים ✓ על לוח השבוע אחרי כל הליכה." + likePart;
+}
+function skillPickDifficultyIdea(difficulty){
+  var d = difficulty || "";
+  function has(words){ return words.some(function(w){ return d.indexOf(w) !== -1; }); }
+  if(has(["עייפ","ערב","מותש","מותשת","אין כוח"])){
+    return "ביום עייף לא מוותרים לגמרי — עוברים לגרסת מינימום: 5 דקות בתוך הבית או ליד הבית, בשעה נוחה יותר. גם גרסת המינימום נחשבת הצלחה מלאה.";
+  }
+  if(has(["שוכח","שוכחת","שכחה","לשכוח"])){
+    return "שמים תזכורת בטלפון לשעה קבועה, ומניחים את מה שצריך במקום בולט שעוברים לידו כל יום. אם יום אחד נשכח — ממשיכים למחרת, בלי להשלים כפול.";
+  }
+  if(has(["זמן","עבודה","עסוק","עסוקה","ילדים","נכדים"])){
+    return "מצמידים את הצעד להרגל קיים — למשל מיד אחרי ארוחה קבועה — כדי שלא יצטרך זמן נפרד. ביום עמוס במיוחד, גרסת המינימום היא חצי מהצעד, וגם היא נחשבת.";
+  }
+  if(has(["כאב","כואב"])){
+    return "מקצרים ומרככים: גרסת מינימום קצרה ועדינה, ועוצרים אם הכאב מתגבר. כאב חדש או חריג — פונים לצוות המטפל ולא ממשיכים לבד.";
+  }
+  if(has(["מוטיבציה","חשק","מתייאש","מתייאשת","קשה להתמיד","התמדה"])){
+    return "מסמנים כל הצלחה קטנה על לוח גלוי בבית, ומשתפים אדם קרוב אחד בהתקדמות. יום שפוספס הוא לא כישלון — פשוט חוזרים לצעד הקטן למחרת.";
+  }
+  return "ביום קשה עוברים לגרסת מינימום — חצי מהצעד המתוכנן — וגם היא נחשבת הצלחה. המטרה היא רצף של צעדים קטנים, לא שלמות.";
+}
+$("skill-example").addEventListener("click", function(){
+  $("skill-profile").value = "בת 68 עם סוכרת סוג 2 ויתר לחץ דם";
+  $("skill-goal").value = "יותר אנרגיה ביום־יום";
+  $("skill-difficulty").value = "מתקשה להתמיד בהליכות, עייפה בערב";
+  $("skill-likes").value = "לבשל לנכדים";
+  showError("skill-error", "");
+});
+$("skill-clear").addEventListener("click", function(){
+  ["skill-profile","skill-goal","skill-difficulty","skill-likes"].forEach(function(id){ $(id).value = ""; });
+  $("skill-output").classList.remove("show");
+  showError("skill-error", "");
+});
+$("skill-build").addEventListener("click", function(){
+  var profile = $("skill-profile").value.trim(), goal = $("skill-goal").value.trim(),
+      difficulty = $("skill-difficulty").value.trim(), likes = $("skill-likes").value.trim();
+  if(!profile || !goal){
+    showError("skill-error", "צריך למלא לפחות גיל ומחלה כרונית, ואת מטרת המטופל — בלעדיהם הכלי לא יכול להתאים צעד קטן ובטוח.");
+    $("skill-output").classList.remove("show");
+    return;
+  }
+  showError("skill-error", "");
+  var allText = profile + " " + goal + " " + difficulty + " " + likes;
+  var lines = [];
+  lines.push("🌱 פתיחה מעודדת");
+  lines.push("כל הכבוד על הרצון להתקדם לקראת " + goal + ". לא צריך שינוי גדול — צעד קטן אחד, שמתאים ל" + profile + ", יכול לעשות הבדל אמיתי השבוע.");
+  lines.push("");
+  lines.push("🎯 מטרה קטנה אחת לשבוע (SMART)");
+  lines.push(skillPickGoal(allText, goal, likes));
+  lines.push("זו מטרה ספציפית ומדידה, בת־השגה, רלוונטית למטרה של " + goal + ", ותחומה לשבוע אחד בלבד.");
+  lines.push("");
+  lines.push("🧩 אם יעלה הקושי" + (difficulty ? " (" + difficulty + ")" : ""));
+  lines.push(skillPickDifficultyIdea(difficulty));
+  lines.push("");
+  lines.push("💬 שאלה פתוחה לשיחה");
+  lines.push("״מה הדבר הקטן שהכי יעזור לך להתקדם השבוע לקראת " + goal + ", ומה יגרום לך להרגיש שהצלחת?״");
+  lines.push("");
+  lines.push("✅ בקרת איכות — האחות בודקת לפני שימוש");
+  lines.push("• האם התוכנית מתאימה ליכולות המטופל? (לפי התיאור: " + profile + ")");
+  lines.push("• האם היא בטוחה מבחינה קלינית?");
+  lines.push("• האם המטרה קטנה וברורה מספיק לשבוע אחד?");
+  $("skill-result").textContent = lines.join("\n");
+  $("skill-output").classList.add("show");
+  $("skill-output").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+
+/* ---------- 3b. Coaching tracking table (client-side only, nothing saved) ---------- */
+var trackRowsEl = $("track-rows");
+function trackCell(label, control, wide){
+  var cell = document.createElement("div");
+  cell.className = "track-cell" + (wide ? " wide" : "");
+  var lab = document.createElement("label"); lab.textContent = label;
+  cell.appendChild(lab); cell.appendChild(control);
+  return cell;
+}
+function addTrackRow(values){
+  values = values || {};
+  var row = document.createElement("div"); row.className = "track-row";
+  var date = document.createElement("input"); date.type = "date"; date.className = "tr-date";
+  date.setAttribute("aria-label", "תאריך"); if(values.date) date.value = values.date;
+  var goal = document.createElement("input"); goal.type = "text"; goal.className = "tr-goal";
+  goal.placeholder = "למשל: הליכה 10 דקות אחרי צהריים"; goal.setAttribute("aria-label", "מטרה קטנה");
+  if(values.goal) goal.value = values.goal;
+  var exec = document.createElement("select"); exec.className = "tr-exec";
+  exec.setAttribute("aria-label", "ביצוע");
+  ["", "בוצע ✓", "בוצע חלקית", "לא בוצע"].forEach(function(opt){
+    var o = document.createElement("option"); o.value = opt; o.textContent = opt || "בחרו…";
+    exec.appendChild(o);
+  });
+  if(values.exec) exec.value = values.exec;
+  var diff = document.createElement("input"); diff.type = "text"; diff.className = "tr-diff";
+  diff.placeholder = "למשל: עייפות בערב"; diff.setAttribute("aria-label", "קושי שעלה");
+  if(values.diff) diff.value = values.diff;
+  var next = document.createElement("input"); next.type = "text"; next.className = "tr-next";
+  next.placeholder = "למשל: גרסת מינימום 5 דקות בבית"; next.setAttribute("aria-label", "צעד הבא");
+  if(values.next) next.value = values.next;
+  var del = document.createElement("button"); del.type = "button"; del.className = "track-del";
+  del.textContent = "✕"; del.setAttribute("aria-label", "מחק שורה");
+  del.addEventListener("click", function(){
+    row.remove();
+    if(!trackRowsEl.children.length) addTrackRow();
+  });
+  row.appendChild(trackCell("תאריך", date, false));
+  row.appendChild(trackCell("מטרה קטנה", goal, true));
+  row.appendChild(trackCell("ביצוע", exec, false));
+  row.appendChild(trackCell("קושי שעלה", diff, false));
+  row.appendChild(trackCell("צעד הבא", next, true));
+  row.appendChild(del);
+  trackRowsEl.appendChild(row);
+  return row;
+}
+function resetTrackRows(rows){
+  trackRowsEl.innerHTML = "";
+  (rows && rows.length ? rows : [{}, {}, {}]).forEach(function(r){ addTrackRow(r); });
+}
+resetTrackRows();
+$("track-add").addEventListener("click", function(){ addTrackRow(); });
+$("track-clear").addEventListener("click", function(){ resetTrackRows(); });
+$("track-example").addEventListener("click", function(){
+  resetTrackRows([
+    {goal:"הליכה 10 דקות אחרי ארוחת צהריים", exec:"בוצע ✓", diff:"", next:"להמשיך באותה שעה, 3 פעמים השבוע"},
+    {goal:"הליכה 10 דקות אחרי ארוחת צהריים", exec:"בוצע חלקית", diff:"עייפות בערב", next:"גרסת מינימום: 5 דקות בבית"},
+    {goal:"ירק נוסף בצלחת הצהריים", exec:"בוצע ✓", diff:"", next:"להוסיף גם בארוחת ערב, פעם אחת"}
+  ]);
+});
+$("track-copy").addEventListener("click", function(){
+  var lines = ["טבלת מעקב אימון לבריאות ואיכות חיים",
+               "תאריך\tמטרה קטנה\tביצוע\tקושי שעלה\tצעד הבא"];
+  trackRowsEl.querySelectorAll(".track-row").forEach(function(row){
+    var vals = [".tr-date", ".tr-goal", ".tr-exec", ".tr-diff", ".tr-next"].map(function(sel){
+      return row.querySelector(sel).value.trim();
+    });
+    if(vals.some(function(v){ return v; })) lines.push(vals.join("\t"));
+  });
+  if(lines.length === 2) lines.push("(הטבלה ריקה — מלאו שורה אחת לפחות)");
+  copyText(lines.join("\n"), $("track-copied"));
+});
+
+/* ---------- 4. Safety checklist ---------- */
+var CHECKS = [
+  {t:"אין פרטי מטופלים מזהים", d:"לא שם, לא ת״ז, לא מספר תיק, לא תאריך לידה מדויק ולא צירוף פרטים שמזהה אדם. רק תיאור כללי ומצטבר."},
+  {t:"אומתו מקורות ומספרים", d:"כל מאמר, ציטוט ונתון שה־AI נתן נבדק במקור המקורי. AI ממציא בביטחון — אנחנו מאמתים."},
+  {t:"בקרת איכות אנושית", d:"אחות קראה, תיקנה ואישרה את התוצר לפני שימוש קליני או פרסום. האחריות המקצועית שלנו."},
+  {t:"הרשאות מינימליות לסוכן", d:"סוכן AI מקבל רק את ההרשאות ההכרחיות למשימה — לא גישה מלאה למייל, לקבצים או למערכות בלי צורך."},
+  {t:"סודות לא בקוד ולא בצ'אט", d:"מפתחות API, סיסמאות וטוקנים לא נדבקים לפרומפט ולא נשמרים בקוד שעולה ל־GitHub."},
+  {t:"אישור לפני פעולה רגישה", d:"שליחת מייל, מחיקה, פרסום או שינוי נתונים — רק אחרי אישור אנושי מפורש, לא אוטומטית."},
+  {t:"שיבוט קול / תמונה רק בהסכמה", d:"שימוש בקול, בתמונה או בדמות של אדם אחר נעשה רק בהסכמה מפורשת שלו, ובשקיפות מול הקהל."},
+  {t:"האימון מותאם ליכולות המטופל", d:"התוכנית מתאימה לגיל, למצב הגופני, לעייפות, לזמן הפנוי ולמה שהמטופל אוהב — לא תוכנית גנרית מהאינטרנט."},
+  {t:"מטרה קטנה אחת בלבד", d:"צעד אחד קטן וברור לשבוע הקרוב, בנוסח SMART, עם גרסת מינימום ליום קשה. לא רשימת שינויים ארוכה שמייאשת."},
+  {t:"בלי שינוי טיפול תרופתי", d:"ה־AI והאימון לא מאבחנים, לא משנים תרופות ולא קובעים מינונים. שאלה רפואית — לשיקול הדעת הקליני ולרופא המטפל."},
+  {t:"הפניה לצוות המטפל בסימני אזהרה", d:"כאב חדש, קוצר נשימה, סחרחורת, נפיחות או ערכים חריגים — עוצרים את האימון ומפנים לצוות המטפל, לא ממשיכים לבד."}
+];
+var listEl = $("check-list");
+CHECKS.forEach(function(item, i){
+  var label = document.createElement("label");
+  label.className = "check-item";
+  var cb = document.createElement("input");
+  cb.type = "checkbox"; cb.id = "check-" + i; cb.setAttribute("aria-label", item.t);
+  var span = document.createElement("span");
+  var t = document.createElement("span"); t.className = "t"; t.textContent = item.t;
+  var d = document.createElement("span"); d.className = "d"; d.textContent = item.d;
+  span.appendChild(t); span.appendChild(d);
+  label.appendChild(cb); label.appendChild(span);
+  listEl.appendChild(label);
+  cb.addEventListener("change", updateChecklist);
+});
+function updateChecklist(){
+  var boxes = listEl.querySelectorAll("input[type=checkbox]");
+  var done = 0;
+  boxes.forEach(function(cb){
+    cb.closest(".check-item").classList.toggle("done", cb.checked);
+    if(cb.checked) done++;
+  });
+  $("check-count").textContent = done + " מתוך " + boxes.length;
+  $("check-bar").style.width = (done / boxes.length * 100) + "%";
+  $("check-progress").setAttribute("aria-valuenow", done);
+  var verdict = $("check-verdict");
+  if(done === boxes.length){
+    verdict.className = "verdict show ok";
+    verdict.textContent = "✅ הכול נבדק — אפשר להתקדם בבטחה. כל הכבוד על הזהירות!";
+  } else if(done >= 7){
+    verdict.className = "verdict show partial";
+    verdict.textContent = "⚠️ כמעט שם — נשארו " + (boxes.length - done) + " סעיפים לבדוק לפני שממשיכים.";
+  } else if(done > 0){
+    verdict.className = "verdict show partial";
+    verdict.textContent = "🛑 עוד לא — עברו על כל הסעיפים לפני שימוש בכלי AI עם חומר קליני.";
+  } else {
+    verdict.className = "verdict";
+    verdict.textContent = "";
+  }
+}
+$("check-reset").addEventListener("click", function(){
+  listEl.querySelectorAll("input[type=checkbox]").forEach(function(cb){ cb.checked = false; });
+  updateChecklist();
+});
+
+/* ---------- 5. Course journey ---------- */
+var MEETINGS = [
+  {n:1, title:"מבוא ל־AI, אתיקה ובטיחות מידע",
+   body:"מה מודלי שפה יודעים לעשות ומה לא, איפה הם ממציאים בביטחון, ואיך שומרים על פרטיות מטופלים מהרגע הראשון.",
+   take:"ה־AI הוא עוזר, לא תחליף לשיקול דעת קליני — ופרטי מטופלים לא נכנסים לצ'אט.",
+   coach:"באימון לבריאות מתארים מטופל כרוני באופן כללי בלבד, בלי פרטים מזהים, והאחות נשארת זו שמחליטה."},
+  {n:2, title:"כלי AI לסיכום ספרות ומחקר קליני (EBP)",
+   body:"ניסוח שאלת PICO, חיפוש במאגרים, וסיכום מאמרים בעזרת AI — עם אימות כל מקור לפני שמסתמכים עליו.",
+   take:"שאלה טובה + אימות מקורות = ספרות שאפשר לסמוך עליה.",
+   coach:"שאלת PICO על אימון לבריאות בסוכרת סוג 2 מול הדרכה רגילה בודקת אם האימון משפר איזון סוכר ואיכות חיים."},
+  {n:3, title:"מעבר לפרומפט: בונים כלים ותהליכים חכמים",
+   body:"מפרומפט חד־פעמי לתהליך קבוע: תפקיד, הקשר, אילוצים ופורמט — ותבניות שחוזרות על עצמן בעבודה היומיומית.",
+   take:"פרומפט מובנה נותן תוצר עקבי; תבנית טובה חוסכת זמן בכל משמרת.",
+   coach:"כאן נולד הסקיל «עוזר אחות מאמנת לבריאות»: הוראות קבועות, מטרה קטנה אחת, ובקרת איכות בכל תשובה."},
+  {n:4, title:"Vibe Coding",
+   body:"בונים אפליקציות עזר קליניות בשפה טבעית, בלי ידע מוקדם בקוד — מהרעיון למסך עובד.",
+   take:"אחות שמבינה את הבעיה בשטח יכולה גם לבנות את הפתרון.",
+   coach:"האפליקציה הזו עצמה: כלי אימון לבריאות שהאחות בנתה סביב הצורך האמיתי של מטופלים כרוניים."},
+  {n:5, title:"Vibe Coding: מהתיקייה לאתר החי",
+   body:"מעלים את מה שבנינו לאוויר: GitHub לניהול גרסאות ו־Vercel לפרסום, כדי שכל הצוות יוכל להשתמש.",
+   take:"כלי שיושב בתיקייה לא עוזר לאף אחד — אתר חי עם קישור כן.",
+   coach:"קישור חי לכלי האימון מאפשר לכל צוות המרפאה להשתמש באותה תוכנית אימון ובאותה טבלת מעקב."},
+  {n:6, title:"סוכנים, הרשאות ואבטחה",
+   body:"סוכני AI שפועלים בשמנו, חיבור ל־Firebase, והכללים ששומרים עלינו: הרשאות מינימליות, סודות מחוץ לקוד, אישור לפני פעולה רגישה.",
+   take:"ככל שהסוכן חזק יותר, כך הגבולות וההרשאות חשובים יותר.",
+   coach:"סוכן שמזכיר למטופל כרוני את המטרה הקטנה חייב הרשאות מינימליות ואישור אנושי לפני כל שליחה."},
+  {n:7, title:"חידושים, הפקת תוכן ומדיה",
+   body:"הפקת תוכן הדרכתי, תמונות וקול בעזרת AI — בהסכמה, בשקיפות, ועם עין ביקורתית על התוצר.",
+   take:"מדיה טובה מלמדת מטופלים וצוות — בתנאי שהיא אמינה ומכבדת.",
+   coach:"סרטון הדגמה על אימון לבריאות ואיכות חיים מלמד מטופלים וצוות איך נראית מטרה קטנה אחת בפועל."}
+];
+var tl = $("timeline");
+MEETINGS.forEach(function(m){
+  var item = document.createElement("div"); item.className = "t-item";
+  var num = document.createElement("div"); num.className = "t-num"; num.textContent = m.n;
+  var body = document.createElement("div"); body.className = "t-body";
+  var h = document.createElement("h3"); h.textContent = "מפגש " + m.n + " · " + m.title;
+  var p = document.createElement("p"); p.textContent = m.body;
+  var tk = document.createElement("p"); tk.className = "takeaway"; tk.textContent = m.take;
+  var co = document.createElement("p"); co.className = "coach"; co.textContent = m.coach;
+  body.appendChild(h); body.appendChild(p); body.appendChild(tk); body.appendChild(co);
+  item.appendChild(num); item.appendChild(body);
+  tl.appendChild(item);
+});
+})();
+</script>
+</body>
+</html>
